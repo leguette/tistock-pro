@@ -4,7 +4,7 @@ import {supabase,configured} from './supabase';
 import {LayoutDashboard,Package,ShoppingBag,Store,Settings,LogOut,Plus,Search,ArrowUpRight,AlertTriangle,Menu,X,ImagePlus,ExternalLink,CheckCircle2,Clock3,Truck,Trash2,Edit3,Copy,Eye} from 'lucide-react';
 
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'HTG',maximumFractionDigits:0}).format(Number(n||0));
-const slugify=s=>(s||'boutique').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const slugify=s=>(s||'boutique').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function App(){
  const [session,setSession]=useState(null),[profile,setProfile]=useState(null),[loading,setLoading]=useState(true);
  useEffect(()=>{if(!configured){setLoading(false);return;}supabase.auth.getSession().then(({data})=>{setSession(data.session);setLoading(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
